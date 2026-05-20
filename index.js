@@ -1,3 +1,4 @@
+const { log } = require("console");
 const Employee = require("./EmployeeClass");
 const fs = require('fs')
 
@@ -48,7 +49,12 @@ try{
 
 // עובד 2
 saveEmp2(emp2, () => {
-    console.log("Callback for employee 2 was executed!");    
+    console.log("Callback for employee 2 was executed!"); 
+    
+    // הרצת הוספת הערך המספרי של עובד 2 לקובץ הקיים שלו
+    addEvaluationEmp2(emp2, 95, () => {
+        console.log("All steps for employee 2 are completely done!");
+    });
 });
 
 // עובד 3
@@ -59,3 +65,18 @@ saveEmp3(emp3)
     .catch((err) => {
         console.log('Error saving employee 3:', err.message);
     });
+
+
+// שלב 5
+const addEvaluationEmp2 = (emp, score, cb) => {
+    const contentToAdd = `\nScore: ${score}`;
+
+    fs.appendFile(`employees-data/${emp.empName}.txt`, contentToAdd, 'utf8', (err) => {
+        if(err) {
+            console.log('Error adding evaluation for employee 2:', err.message); 
+        } else {
+            console.log(`Evaluation score added successfully to ${emp.empName}'s file!`);
+            cb();
+        }
+    });
+}
