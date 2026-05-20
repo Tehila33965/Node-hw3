@@ -1,0 +1,3 @@
+Employee ID: 123
+Employee Name: Moshe
+Salary: 25000

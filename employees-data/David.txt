@@ -1,0 +1,3 @@
+Employee ID: 256
+Employee Name: David
+Salary: 30000
