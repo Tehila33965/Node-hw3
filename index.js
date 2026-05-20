@@ -61,6 +61,9 @@ saveEmp2(emp2, () => {
 saveEmp3(emp3)
     .then(() => {
         console.log(`Employee ${emp3.empName} saved successfully using Promise!`);
+
+        // קריאה לפונקציה של סעיף 6
+        checkFolderContents();
     })
     .catch((err) => {
         console.log('Error saving employee 3:', err.message);
@@ -79,4 +82,26 @@ const addEvaluationEmp2 = (emp, score, cb) => {
             cb();
         }
     });
+}
+
+// שלב 6
+const getAllFiles = () => {
+    return fs.promises.readdir("employees-data");
+}
+
+const checkFolderContents = () => {
+    getAllFiles()
+        .then((files) => {
+            console.log("-------Folder Contents-------");
+            console.log("files Found:", files);
+
+            if (files.length === 3) {
+                console.log(`Validation passed: Found exactly ${files.length} files.`);
+            } else {
+                console.log(`Validation failed: Expected 3 files but found ${files.length}.`);
+            }
+        })
+        .catch((err) => {
+            console.log('Error reading directory:', err.message);
+        })
 }
